@@ -1,0 +1,66 @@
+﻿@model IEnumerable<CloudProject.Models.UserMovies>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th></th>
+            <th>
+                Movie Title
+            </th>
+            <th>
+                Date Uploaded
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(var item in Model)
+        {
+            @foreach (var movie in item.Movies)
+            {
+                <tr>
+                    <td>
+                        @if (movie.ImageLink != null)
+                        {
+                            <img src="@Html.Raw(movie.ImageLink)" alt="movie icon" style="max-width:100px;width:100%;max-height:100px">
+                        }
+                        else
+                        {
+                            <b>N/A</b>
+                        }
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => movie.Name)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => movie.DateConv)
+                    </td>
+                    <td>
+                        @Html.ActionLink("Download", "DownloadMovie", new { movieLink = movie.MovieLink, userId =  item.UserId, movieId = movie.movieId})
+                    </td>
+                    @if (movie.Status == false)
+                    {
+                        <td>
+                            @Html.ActionLink("Transcribe", "TranscribeMovie", new { movieLink = movie.MovieLink, movieName = movie.Name, userId = item.UserId, movieId = movie.movieId })
+                        </td>
+                    }
+                    else
+                    {
+                        <td>
+                            @Html.ActionLink("Generate SRT File", "convertSrt", new { movieName = movie.Name })
+                        </td>
+                    }
+                </tr>
+            }
+        }
+    </tbody>
+</table>
